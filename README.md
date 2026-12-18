@@ -1,5 +1,7 @@
 # `certmaxsim` (`v0.1.0`) — Certified-Exact INT8/INT16 Exact-Leader MaxSim Retrieval
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25386425.svg)](https://doi.org/10.5281/zenodo.25386425) · **Zenodo (PDF + archive):** [10.5281/zenodo.25386425](https://zenodo.org/records/25386425) (Concept DOI: [10.5281/zenodo.25386424](https://doi.org/10.5281/zenodo.25386424)) · **Writeup:** [kevencrick.com/p/certmaxsim/](https://kevencrick.com/p/certmaxsim/)
+
 Clean-room C++17 / Python drop-in library for certified-exact late-interaction (ColBERT) MaxSim top-$k$ retrieval with zero network or PyTorch runtime dependencies.
 
 ---

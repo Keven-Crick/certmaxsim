@@ -4,6 +4,7 @@ type: software
 title: "Certified Exact-Leader INT8/INT16 MaxSim Retrieval for Multi-Vector Indexes"
 version: "1.0.0"
 date-released: "2026-12-18"
+doi: "10.5281/zenodo.25386425"
 license: MIT
 authors:
   - family-names: "Crick"

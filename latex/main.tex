@@ -1,0 +1,226 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.85in,top=0.85in,bottom=0.88in,headheight=19pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{xurl}
+\usepackage[
+  colorlinks=true,
+  linkcolor=NavyAccent,
+  citecolor=TealAccent,
+  urlcolor=NavyAccent,
+  pdftitle={Certified Exact-Leader INT8/INT16 MaxSim Retrieval for Multi-Vector Indexes},
+  pdfauthor={Keven Crick},
+  pdfsubject={ColBERT, MaxSim, Exact Top-k Retrieval, INT8 Quantization, AVX2, Lean 4}
+]{hyperref}
+\emergencystretch=2.4em
+
+% Cohesive colorblind-safe palette
+\definecolor{NavyAccent}{HTML}{1B3B6F}
+\definecolor{TealAccent}{HTML}{0F766E}
+\definecolor{AmberAccent}{HTML}{B45309}
+\definecolor{CrimsonAccent}{HTML}{B91C1C}
+\definecolor{SlateText}{HTML}{334155}
+\definecolor{TintBlue}{HTML}{F0F5FA}
+\definecolor{RowShade}{HTML}{F8FAFC}
+
+% Section formatting
+\titleformat{\section}{\large\bfseries\color{NavyAccent}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{SlateText}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{11pt plus 3pt minus 2pt}{4.5pt plus 1pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{3pt plus 1pt}
+
+% Captions
+\captionsetup{font=small,labelfont={bf,color=NavyAccent},skip=5pt}
+
+% Header & footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{SlateText}\textit{Certified Exact-Leader INT8/INT16 MaxSim Retrieval for Multi-Vector Indexes}}
+\fancyhead[R]{\footnotesize\color{SlateText}v1.0.0 --- December 2026}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{NavyAccent!35}\leaders\hrule height \headrulewidth\hfill}}
+
+% Theorem environments
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Callout box
+\newtcolorbox{scopebox}[1]{
+  colback=TintBlue,
+  colframe=NavyAccent!70,
+  fonttitle=\bfseries\small,
+  title={#1},
+  left=8pt,right=8pt,top=5pt,bottom=5pt,
+  boxrule=0.6pt,arc=2pt
+}
+
+\begin{document}
+
+% Title block
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries\color{NavyAccent} Certified Exact-Leader INT8/INT16 MaxSim Retrieval\\[3pt]
+  for Multi-Vector Indexes}\\[10pt]
+  {\large\bfseries Keven Crick}\\[3pt]
+  {\small Independent Researcher \quad $\cdot$ \quad \texttt{kevencrick@icloud.com} \quad $\cdot$ \quad ORCID: \href{https://orcid.org/0009-0005-1705-5205}{\texttt{0009-0005-1705-5205}}}\\[4pt]
+  {\footnotesize Version \texttt{1.0.0} \quad $\cdot$ \quad December 18, 2026 \quad $\cdot$ \quad License: MIT \quad $\cdot$ \quad C++17/AVX2 + Pure \texttt{Lean~4.37.0}}
+\end{center}
+\vspace{4pt}
+
+\begin{abstract}
+\noindent
+Late-interaction multi-vector retrieval models such as ColBERT score each document by summing per-query-token maximum inner products ($\mathrm{MaxSim}$), creating a sharp tension between approximate heuristic indexes and exact top-$k$ brute force. Across $74$ full-corpus configurations on BEIR FiQA and SciFact, we first establish an empirical negative regime for coarse deterministic bounds: document-cover, certified-centroid, and SVD subspace upper bounds (\texttt{DocCover-ProgQ}, \texttt{Certified-PLAID}, \texttt{FEXIPRO-SVD}) fail to surpass tuned FP32 brute force in $0/74$ cells (maximum speedup $0.804\times$, highest bootstrap $95\%$ CI upper bound $0.9992\times$), despite zero exactness violations. In contrast, per-token integer quantization paired with an exact-leader margin guard (\texttt{certmaxsim}) eliminates $98.37\%$--$99.98\%$ of corpus documents while matching brute-force FP32 top-$10$ rankings with $0$ bitwise differences and $0$ bound violations across $1{,}296$ evaluated queries. On single-threaded x86-64 AVX2 CPU (our sole certified primary release backend), \texttt{INT16$\times$INT8} achieves $1.580\times$ ($95\%$ CI $[1.559, 1.603]$) padded / $1.488\times$ $[1.440, 1.534]$ pooled unpadded on FiQA $\times$ ColBERTv2, $1.521\times$ padded / $1.444\times$ unpadded on SciFact $\times$ ColBERTv2, and $1.448\times$ padded / $1.428\times$ unpadded on tight-margin \texttt{answerai-small}---where unrefined \texttt{INT8-Approx} returns exact top-$10$ on only $2/48$ ($4.2\%$) queries. \texttt{INT8$\times$INT8} reaches $2.034\times$ padded ($1.135\times$ pooled unpadded due to a disclosed scalar $L_q \bmod 8$ tail) on FiQA $\times$ ColBERTv2 and $1.820\times$ padded / $1.352\times$ unpadded on SciFact $\times$ ColBERTv2. Unfused PyTorch GPU runs remain experimental ($0.624\times$--$0.873\times$ padded, $0.852\times$--$1.035\times$ unpadded), and ARM64 is unmeasured. The underlying scaled-integer pruning and canonical tie-breaking algebraic contract is verified in pure-core \texttt{Lean~4.37.0} (\nolinkurl{lean/ExactMaxSimInt8.lean}, $20$ theorems, dual-ISA standard axioms only, $96/97$ falsifying-alarm mutants killed plus $1$ proven equivalent, $0/45$ vacuity probes triggered).
+\end{abstract}
+
+\section{Introduction and Two-Regime Overview}
+\label{sec:intro}
+
+Multi-vector late-interaction retrieval~\cite{khattab2020colbert,santhanam2022colbertv2} represents a query $Q = \{q_1, \dots, q_{L_q}\} \subset \mathbb{R}^d$ and each document $D = \{d_1, \dots, d_{n_D}\} \subset \mathbb{R}^d$ as sets of normalized token embeddings, scoring $D$ via
+\begin{equation*}
+  S(Q, D) \;=\; \sum_{a = 1}^{L_q} \max_{1 \le b \le n_D} \langle q_a, d_b \rangle.
+\end{equation*}
+Production engines such as PLAID~\cite{santhanam2022plaid} accelerate $\mathrm{MaxSim}$ via heuristic centroid pruning that trades away exact top-$k$ guarantees. Conversely, exact inner-product pruning methods such as FEXIPRO~\cite{li2017fexipro} were designed for single-vector retrieval rather than a sum of tokenwise maxima.
+
+This paper separates two sharply distinct regimes for \emph{exact} $\mathrm{MaxSim}$ retrieval evaluated on BEIR~\cite{thakur2021beir} FiQA ($57{,}638$ documents)~\cite{maia2018fiqa} and SciFact ($5{,}183$ documents)~\cite{wadden2020scifact}:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Stage-0 Negative Regime (Coarse Geometric / Centroid / Subspace Covers):} Across $74$ full-corpus configurations spanning document-cover progressive quantization (\texttt{DocCover-ProgQ}), \texttt{Certified-PLAID}, and \texttt{FEXIPRO-SVD}, \textbf{$0/74$} cells beat tuned FP32 brute force (max speedup $0.804\times$, highest $95\%$ CI upper bound $0.9992\times$), because high tokenwise cone anisotropy destroys coarse document-level upper bounds ($0.0\%$--$0.2\%$ elimination for \texttt{DocCover-ProgQ}).
+  \item \textbf{Gate-1 Certified Regime (Per-Token Integer Exact-Leader, \texttt{certmaxsim}):} Retaining per-token quantization with exact additive error radii eliminates $98.37\%$--$99.98\%$ of documents and delivers $1.448\times$--$2.034\times$ single-threaded x86-64 AVX2 speedups over tuned $33.1$--$39.8\,\mathrm{GF/s}$ single-threaded MKL FP32 brute force, with $0$ bitwise top-$10$ differences across $1{,}296$ query evaluations.
+\end{enumerate}
+
+\begin{scopebox}{Locked Claim Scope and Hardware Disclosure}
+\small
+\textbf{(a) Primary Certified Backend:} Single-threaded x86-64 AVX2 CPU is the \emph{only} certified release backend; ARM64 runtime speed is unmeasured/experimental, and the GPU backend is experimental/unfused ($0.624\times$--$0.873\times$ padded at $L_q = 32$; no GPU speedup claimed). \textbf{(b) Padded vs.\ Unpadded Disclosure:} Both padded ($L_q = 32$) and pooled $48$-query unpadded speedups are reported side by side throughout, including the $1.135\times$ unpadded \texttt{INT8$\times$INT8} FiQA result caused by the benchmark runner's scalar $L_q \bmod 8$ tail. \textbf{(c) Runtime Exactness:} Stated strictly as tested ($0$ diffs across $1{,}296$ evaluated queries) plus a zeroed-radius soundness kill-switch fallback, not as an unverified hardware guarantee beyond the proved algebraic contract. \textbf{(d) Formal Scope:} \nolinkurl{lean/ExactMaxSimInt8.lean} certifies the scaled-integer algebraic pruning and canonical tie-breaking contract in pure-core \texttt{Lean~4.37.0} (not IEEE-754 runtime code).
+\end{scopebox}
+
+\section{Stage-0 Empirical Negative: Coarse Bounds Fail Parity}
+\label{sec:stage0}
+
+We evaluated three families of deterministic exact upper bounds against same-process tuned FP32 brute force ($B_0$) across FiQA~\cite{maia2018fiqa} and SciFact~\cite{wadden2020scifact} using \texttt{ColBERTv2}~\cite{santhanam2022colbertv2} ($d = 128$) and \texttt{answerai-small} ($d = 96$):
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item \texttt{DocCover-ProgQ} ($r \in \{1, 2, 4, 8\}$, padded, unpadded, and rerank): $0/28$ cells met the $68.6\%$--$72.0\%$ minimum elimination floor (measured elimination $0.0\%$--$0.2\%$, speedups $0.190\times$--$0.395\times$). Extreme token-cone anisotropy lifts non-matching query--centroid cosines near the document cap radius, collapsing document-level slack.
+  \item \texttt{Certified-PLAID} ($M \in \{1024, 4096\}$): $0.0\%$ certified elimination ($0.095\times$--$0.110\times$).
+  \item \texttt{FEXIPRO-SVD} ($d' = 48$): achieved $71.1\%$ elimination on \texttt{answerai-small}, yet overhead kept speedups strictly below parity ($0.477\times$--$0.804\times$, highest $95\%$ CI upper bound across all $74$ Stage-0 cells: $0.9992\times$).
+\end{itemize}
+All $74$ Stage-0 rows exhibited $0$ bound violations and $0$ bitwise top-$k$ differences. Crucially, a diagnostic per-token bit-plane bound eliminated $98.8\%$--$99.5\%$ of all $57{,}638$ FiQA documents, isolating per-token low-bit quantization plus native integer SIMD as the viable exact regime.
+
+\section{Per-Token Integer Exact-Leader (\texttt{certmaxsim})}
+\label{sec:method}
+
+Each document token vector $d_b \in \mathbb{R}^d$ is quantized offline to symmetric signed $8$-bit integers $\hat{d}_b \in [-127, 127]^d$ with per-token positive scale $s_d(b) > 0$ and stored alongside its exact $\ell_1$/$\ell_\infty$ quantization error residual. At query time, each query token $q_a$ is quantized to signed $16$-bit (\texttt{INT16$\times$INT8}, default) or signed $7$-bit/unsigned-biased $8$-bit (\texttt{INT8$\times$INT8}, fast mode) integers $\hat{q}_a$ with positive scale $s_q(a) > 0$.
+
+For each candidate document $D$ and query token $a$, a fused AVX2 integer dot-product kernel computes exact integer scores $m_{a,b} = \langle \hat{q}_a, \hat{d}_b \rangle \in \mathbb{Z}$ and a tight certified per-token upper bound $\mathrm{ub}(a, b) = s_q(a) s_d(b) m_{a,b} + \varepsilon(a, b) \ge \langle q_a, d_b \rangle$, summing $\max_b \mathrm{ub}(a, b)$ over $a = 1, \dots, L_q$ to obtain a certified document upper bound $U(Q, D) \ge S(Q, D)$ (and symmetric lower bound $L(Q, D) \le S(Q, D)$). An Exact-Leader top-$k$ heap maintains the exact FP32 scores of the current $k$ best documents under a deterministic canonical tie-break order (higher exact score, then smaller document ID). Any document satisfying $U(Q, D) < \tau_k$ (or exact tie-break guard) is pruned without evaluating FP32 token dots; surviving candidates are scored in exact FP32, and a runtime kill-switch triggers fallback if any certified bound is violated.
+
+\section{48-Query Verification Results and Contrast with \texttt{INT8-Approx}}
+\label{sec:results}
+
+Table~\ref{tab:v48} and Figure~\ref{fig:speedup} report all $48$-query Gate-1 verification cells ($5$ repetitions per cell, same-process tuned $B_0$ baseline, $1{,}296$ total query evaluations). Across all $1{,}296$ evaluations: \textbf{$0$ bound violations, $0$ bitwise top-$10$ differences, $0$ tie-set failures, and $0$ fallbacks}.
+
+\begin{table}[htbp]
+\centering
+\caption{Full $48$-query Gate-1 verification results ($K = 10$, $5$ reps, same-process tuned FP32 $B_0$; $0/48$ top-$10$ diffs on every certified row). Top five rows: certified single-threaded AVX2 CPU backend (disclosing the $1.135\times$ scalar $L_q\bmod 8$ unpadded tail on FiQA \texttt{8$\times$8}); bottom two rows: experimental/unfused GB10 GPU backend.}
+\label{tab:v48}
+\scriptsize
+\setlength{\tabcolsep}{4.2pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+\textbf{Backend / Dataset / Model} & \textbf{Arm} & \textbf{Padded [95\% CI]} & \textbf{Unpadded [95\% CI]} & \textbf{Elim.} & \textbf{$B_0$ GF/s} & \textbf{$Q^*$} & \textbf{Approx Exact} \\
+\midrule
+AVX2 1T / FiQA / ColBERTv2 & \texttt{16$\times$8} & \textbf{1.580$\times$} [1.559, 1.603] & \textbf{1.488$\times$} [1.440, 1.534] & 99.98\% & 37.1 & 9.5 & 75.0\% \\
+\rowcolor{RowShade}
+AVX2 1T / FiQA / ColBERTv2 & \texttt{8$\times$8} & \textbf{2.034$\times$} [2.008, 2.061] & 1.135$\times$ [1.047, 1.236] & 99.96\% & 37.1 & 6.9 & 70.8\% \\
+AVX2 1T / SciFact / ColBERTv2 & \texttt{16$\times$8} & \textbf{1.521$\times$} [1.516, 1.524] & \textbf{1.444$\times$} [1.399, 1.492] & 99.71\% & 39.8 & 11.1 & 81.2\% \\
+\rowcolor{RowShade}
+AVX2 1T / SciFact / ColBERTv2 & \texttt{8$\times$8} & \textbf{1.820$\times$} [1.795, 1.845] & \textbf{1.352$\times$} [1.240, 1.478] & 99.51\% & 39.8 & 8.9 & 79.2\% \\
+AVX2 1T / FiQA / answerai & \texttt{16$\times$8} & 1.448$\times$ [1.401, 1.492] & \textbf{1.428$\times$} [1.381, 1.473] & 98.37\% & 33.1 & 9.8 & \textbf{4.2\% (2/48)} \\
+\midrule
+\rowcolor{RowShade}
+GB10 GPU / FiQA / ColBERTv2 & \texttt{8$\times$8 GPU} & 0.873$\times$ [0.867, 0.879] & 1.035$\times$ [0.988, 1.086] & 99.97\% & 878.4 & --- & 70.8\% \\
+GB10 GPU / FiQA / answerai & \texttt{8$\times$8 GPU} & 0.624$\times$ [0.577, 0.674] & 0.852$\times$ [0.827, 0.882] & 85.17\% & 776.8 & --- & \textbf{4.2\% (2/48)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar,
+  bar width=10pt,
+  width=0.92\textwidth,
+  height=4.8cm,
+  ymin=0, ymax=2.55,
+  ylabel={\footnotesize Speedup vs.\ same-process FP32 $B_0$ ($\times$)},
+  symbolic x coords={CoarseMax,FiQA-16x8,FiQA-8x8,Sci-16x8,Sci-8x8,Ans-16x8,GPU-ColB},
+  xtick=data,
+  xticklabels={Coarse max,FiQA 16$\times$8,FiQA 8$\times$8,SciFact 16$\times$8,SciFact 8$\times$8,answerai 16$\times$8,GPU (unfused)},
+  x tick label style={font=\scriptsize},
+  y tick label style={font=\scriptsize},
+  ymajorgrids=true,
+  grid style={dashed,gray!25},
+  legend style={at={(0.5,1.03)},anchor=south,legend columns=3,font=\scriptsize,draw=none,fill=none},
+  nodes near coords,
+  nodes near coords style={font=\tiny,rotate=90,anchor=west},
+]
+\addplot[fill=NavyAccent!85,draw=NavyAccent] coordinates {
+  (CoarseMax,0.804) (FiQA-16x8,1.580) (FiQA-8x8,2.034) (Sci-16x8,1.521) (Sci-8x8,1.820) (Ans-16x8,1.448) (GPU-ColB,0.873)
+};
+\addplot[fill=TealAccent!75,draw=TealAccent] coordinates {
+  (CoarseMax,0.338) (FiQA-16x8,1.488) (FiQA-8x8,1.135) (Sci-16x8,1.444) (Sci-8x8,1.352) (Ans-16x8,1.428) (GPU-ColB,1.035)
+};
+\draw[dashed,CrimsonAccent,line width=0.9pt] (axis cs:CoarseMax,1.0) -- (axis cs:GPU-ColB,1.0);
+\addlegendimage{dashed,CrimsonAccent,line width=0.9pt}
+\legend{{Padded ($L_q{=}32$)}, {Pooled unpadded}, {Parity ($1.0\times$)}}
+\end{axis}
+\end{tikzpicture}
+\caption{Exact $\mathrm{MaxSim}$ speedups relative to tuned FP32 brute force ($B_0$): best Stage-0 coarse bound (\texttt{FEXIPRO-SVD} $0.804\times$ padded / \texttt{DocCover} $0.338\times$ unpadded), single-threaded AVX2 \texttt{certmaxsim} ($1.428\times$--$2.034\times$, disclosing the $1.135\times$ scalar $L_q\bmod 8$ unpadded tail on FiQA \texttt{int8xint8}), and unfused PyTorch GB10 GPU ($0.873\times$ / $1.035\times$).}
+\label{fig:speedup}
+\end{figure}
+
+\paragraph{Key Empirical Findings and Controls.}
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Necessity of Certified Refinement (\texttt{INT8-Approx} Contrast):} Without exact-leader bounds, unrefined \texttt{INT8-Approx} misses the exact top-$10$ ranking on $18.8\%$--$29.2\%$ of \texttt{ColBERTv2} queries and collapses to only \textbf{$2/48$ ($4.2\%$)} exact top-$10$ ($\mathrm{Recall}@10 = 0.8979$) on tight-margin \texttt{answerai-small}---whereas \texttt{certmaxsim} \texttt{INT16$\times$INT8} returns $48/48$ ($100\%$) bitwise-exact rankings at $1.448\times$ padded / $1.428\times$ unpadded.
+  \item \textbf{Mandatory Negative Controls (NC1--NC5):} All $11$ shards passed adversarial $4$-way tie / signed-scale / $\pm 1$-ULP tests (NC1); zeroed-radius kill-switch tests caught $2{,}428/5{,}183$ SciFact, $27{,}742/57{,}638$ FiQA-\texttt{ColBERTv2}, and $22{,}618/57{,}638$ FiQA-\texttt{answerai} violations (NC2); $L_q$-sweeps scaled smoothly from $3.698\times$ ($L_q = 1$) to $1.521\times$ ($L_q = 32$) on CPU, with offline index-pack amortization break-even $Q^* = 6.9$--$11.1$ queries (NC5).
+  \item \textbf{Disclosed Unpadded Tail \& Experimental GPU:} On FiQA $\times$ \texttt{ColBERTv2} \texttt{int8xint8}, pooled unpadded speedup dropped to $1.135\times$ $[1.047, 1.236]$ due to the benchmark harness's scalar $L_q \bmod 8$ remainder path (no unmeasured speedup is claimed for the library's refactored remainder path). On GPU, unfused \texttt{torch.\_int\_mm} + \texttt{scatter\_reduce\_} intermediate traffic kept wall-time at $0.624\times$--$0.873\times$ padded ($0.852\times$--$1.035\times$ unpadded; $1.367\times$ at $L_q = 8$) despite $85.2\%$--$99.97\%$ elimination, so GPU remains experimental/unfused. For $d = 96$ (\texttt{answerai-small}), GPU zero-pads $k : 96 \to 128$ for \texttt{cuBLASLt} alignment (an exact integer identity).
+\end{enumerate}
+
+\section{Pure-Core Lean~4 Formalization and Anti-Vacuity Audit}
+\label{sec:lean}
+
+The scaled-integer algebraic pruning contract is formalized in \nolinkurl{lean/ExactMaxSimInt8.lean} (SHA-256 \texttt{391640265fa4\ldots}, pure \texttt{Lean~4.37.0} \texttt{Init}~\cite{moura2021lean4}, zero \texttt{Mathlib}, $20$ theorems):
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Certified Theorems:} \nolinkurl{dotInt_congr}, \nolinkurl{zero_pad_exact_invariance} (certifying $k : 96 \to 128$ exactness), \nolinkurl{u7_bias_identity}, \nolinkurl{maxTokens_interval_sound}, \nolinkurl{sumQuery_interval_sound}, strict total ordering of canonical tie-breaking (\texttt{canonBeats}), \nolinkurl{exact_leader_margin_guard_sound}, \nolinkurl{exact_leader_topk_sound}, \nolinkurl{maxsim_int8_exact_leader_end_to_end}, and \nolinkurl{maxsim_int8_lower_seed_sound}.
+  \item \textbf{Dual-ISA Kernel \& Mutation Audit:} Elaborated with exit \texttt{0}, $0$ errors, $0$ warnings, $0$ \texttt{sorry}, $0$ \texttt{native\_decide}, and strictly standard axioms ($\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$; $2$ theorems completely axiom-free) on both \texttt{x86\_64} ($1.03\,\mathrm{s}$) and \texttt{aarch64} ($0.38\,\mathrm{s}$). A full $25$-declaration specification mutation sweep on both ISAs ($243$ mutants, $100\%$ dual-ISA parity) killed $229/243$ mutants ($96/97$ falsifying alarms killed, sole survivor \texttt{maxTokens} $\le\,\to\,<$ proven strictly equivalent on $\mathbb{Z}$, $0$ untriaged falsifying alarms; $84/84$ unused-hypothesis weakenings killed; $0/45$ direct vacuity probes triggered; $0$ timeouts).
+  \item \textbf{Reproducibility:} Running \texttt{python3 -IB repro/verify\_all.py} verifies exact SHA-256 digests, static Lean hygiene, all $20$ \texttt{\#print axioms} lines, V48 exactness invariants, and $3/3$ mandatory failing negative controls; passing \texttt{-{}-lean} elaborates \nolinkurl{lean/ExactMaxSimInt8.lean} live. No FiQA text or embeddings are distributed in this release.
+\end{itemize}
+
+\section{Conclusion}
+Coarse geometric, centroid, and SVD bounds fail to exceed FP32 brute-force parity on exact multi-vector $\mathrm{MaxSim}$ retrieval ($0/74$ configurations), whereas per-token integer Exact-Leader screening (\texttt{certmaxsim}) eliminates up to $99.98\%$ of documents with $0$ top-$10$ differences across $1{,}296$ evaluations and delivers $1.448\times$--$2.034\times$ single-threaded x86-64 AVX2 speedups backed by a dual-ISA pure-core \texttt{Lean~4.37.0} algebraic soundness proof.
+
+{\footnotesize
+\bibliographystyle{plain}
+\bibliography{references}
+}
+
+\end{document}

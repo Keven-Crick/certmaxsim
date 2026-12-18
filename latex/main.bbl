@@ -1,0 +1,55 @@
+\begin{thebibliography}{1}
+
+\bibitem{moura2021lean4}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {Lean~4} theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, Lecture Notes in Computer
+  Science, pages 625--635. Springer, 2021.
+
+\bibitem{khattab2020colbert}
+Omar Khattab and Matei Zaharia.
+\newblock {ColBERT}: Efficient and effective passage search via contextualized
+  late interaction over {BERT}.
+\newblock arXiv:2004.12832, \url{https://arxiv.org/abs/2004.12832}, 2020.
+
+\bibitem{li2017fexipro}
+Hui Li, Tsz~Nam Chan, Man~Lung Yiu, and Nikos Mamoulis.
+\newblock {FEXIPRO}: Fast and exact inner product retrieval in recommender
+  systems.
+\newblock In {\em Proceedings of the 2017 ACM International Conference on
+  Management of Data (SIGMOD '17)}, pages 835--850, 2017.
+
+\bibitem{maia2018fiqa}
+Macedo Maia, Siegfried Handschuh, Andr{\'e} Freitas, Brian Davis, Ross
+  McDermott, Manel Zarrouk, and Alexandra Balahur.
+\newblock {WWW'18} open challenge: Financial opinion mining and question
+  answering.
+\newblock In {\em Companion Proceedings of The Web Conference 2018 (WWW '18)},
+  pages 1941--1942, 2018.
+
+\bibitem{santhanam2022plaid}
+Keshav Santhanam, Omar Khattab, Christopher Potts, and Matei Zaharia.
+\newblock {PLAID}: An efficient engine for late interaction retrieval.
+\newblock arXiv:2205.09707, \url{https://arxiv.org/abs/2205.09707}, 2022.
+
+\bibitem{santhanam2022colbertv2}
+Keshav Santhanam, Omar Khattab, Jon Saad-Falcon, Christopher Potts, and Matei
+  Zaharia.
+\newblock {ColBERTv2}: Effective and efficient retrieval via lightweight late
+  interaction.
+\newblock arXiv:2112.01488, \url{https://arxiv.org/abs/2112.01488}, 2022.
+
+\bibitem{thakur2021beir}
+Nandan Thakur, Nils Reimers, Andreas R{\"u}ckl{\'e}, Abhishek Srivastava, and
+  Iryna Gurevych.
+\newblock {BEIR}: A heterogenous benchmark for zero-shot evaluation of
+  information retrieval models.
+\newblock arXiv:2104.08663, \url{https://arxiv.org/abs/2104.08663}, 2021.
+
+\bibitem{wadden2020scifact}
+David Wadden, Shanchuan Lin, Kyle Lo, Lucy~Lu Wang, Madeleine van Zuylen, Arman
+  Cohan, and Hannaneh Hajishirzi.
+\newblock Fact or fiction: Verifying scientific claims.
+\newblock arXiv:2004.14974, \url{https://arxiv.org/abs/2004.14974}, 2020.
+
+\end{thebibliography}

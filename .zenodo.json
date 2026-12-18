@@ -1,0 +1,25 @@
+{
+  "title": "Certified Exact-Leader INT8/INT16 MaxSim Retrieval for Multi-Vector Indexes",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Version 1.0.0. An empirical and formal study of exact top-k MaxSim retrieval for ColBERT-style multi-vector indexes, separating coarse geometric/centroid/subspace bounds (0/74 configurations exceeding brute-force parity across BEIR FiQA and SciFact, max 0.804x) from per-token integer Exact-Leader screening (certmaxsim). On single-threaded x86-64 AVX2 CPU (the sole primary certified release backend; ARM64 unmeasured; GPU experimental/unfused at 0.624x-0.873x padded / 0.852x-1.035x unpadded despite 85.2%-99.97% elimination), INT16xINT8 Exact-Leader achieves 1.580x [1.559, 1.603] padded / 1.488x [1.440, 1.534] pooled unpadded on FiQA x ColBERTv2 (99.98% elimination), 1.521x padded / 1.444x unpadded on SciFact x ColBERTv2, and 1.448x padded / 1.428x unpadded on tight-margin answerai-small where unrefined INT8-Approx achieves only 4.2% (2/48) exact top-10; INT8xINT8 achieves 2.034x padded / 1.135x unpadded (scalar Lq%8 tail disclosed) on FiQA x ColBERTv2 and 1.820x padded / 1.352x unpadded on SciFact x ColBERTv2. Zero bitwise top-k differences and zero bound violations occurred across 1,296 evaluated queries, paired with an exact-bound kill-switch fallback. The scaled-integer algebraic pruning and canonical tie-break contract is verified in pure-core Lean 4.37.0 (lean/ExactMaxSimInt8.lean, 20 theorems, Init only, dual-ISA x86_64/aarch64 standard axioms only, 96/97 falsifying-alarm mutants killed + 1 proven-equivalent, 84/84 hypothesis-weakening killed, 0/45 vacuity probes triggered).",
+  "creators": [
+    {
+      "name": "Crick, Keven",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0005-1705-5205"
+    }
+  ],
+  "keywords": [
+    "multi-vector retrieval",
+    "ColBERT",
+    "MaxSim",
+    "exact top-k search",
+    "INT8 quantization",
+    "AVX2",
+    "Lean 4",
+    "formal verification"
+  ],
+  "license": "mit",
+  "access_right": "open"
+}

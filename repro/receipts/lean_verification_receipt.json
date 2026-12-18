@@ -1,0 +1,55 @@
+{
+  "schema": "certmaxsim.lean_verification_receipt.v1",
+  "verdict": "PASS",
+  "exit_code": 0,
+  "lean_version": "4.37.0",
+  "lean_commit": "8ace68f13a4e75a6379035dc8cb6366221ca8c1d",
+  "module": "lean/ExactMaxSimInt8.lean",
+  "module_sha256": "391640265fa445a80c896190982853258132b5dfd667718635a963213045968c",
+  "theorem_count": 20,
+  "forbidden_tokens_in_code": [],
+  "nonstandard_axioms": [],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "architecture_confirmations": [
+    {
+      "arch": "x86_64-unknown-linux-gnu",
+      "exit_code": 0,
+      "elapsed_s": 1.033,
+      "errors": 0,
+      "warnings": 0,
+      "audited_theorem_count": 20,
+      "nonstandard_axiom_count": 0,
+      "verdict": "PASS"
+    },
+    {
+      "arch": "aarch64-unknown-linux-gnu",
+      "exit_code": 0,
+      "elapsed_s": 0.376,
+      "errors": 0,
+      "warnings": 0,
+      "audited_theorem_count": 20,
+      "nonstandard_axiom_count": 0,
+      "verdict": "PASS"
+    }
+  ],
+  "anti_vacuity_audit": {
+    "declarations_audited": 25,
+    "dual_isa_parity": true,
+    "total_mutants": 243,
+    "killed": 229,
+    "falsifying_alarm_killed": 96,
+    "falsifying_alarm_total": 97,
+    "falsifying_alarm_proven_equivalent": 1,
+    "falsifying_alarm_untriaged": 0,
+    "hyp_weakening_unused_killed": 84,
+    "hyp_weakening_unused_total": 84,
+    "vacuity_probes_triggered": 0,
+    "vacuity_probes_total": 45,
+    "timeouts": 0,
+    "equivalent_note": "Sole falsifying-alarm survivor mutates maxTokens <= to < on Int, proven strictly equivalent on Int."
+  }
+}

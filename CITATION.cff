@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this manuscript, C++17/Python library, or Lean 4 formalization, please cite it as below."
+type: software
+title: "Certified Exact-Leader INT8/INT16 MaxSim Retrieval for Multi-Vector Indexes"
+version: "1.0.0"
+date-released: "2026-12-18"
+license: MIT
+authors:
+  - family-names: "Crick"
+    given-names: "Keven"
+    email: "kevencrick@icloud.com"
+    orcid: "https://orcid.org/0009-0005-1705-5205"
+    affiliation: "Independent Researcher"
+keywords:
+  - "multi-vector retrieval"
+  - "ColBERT"
+  - "MaxSim"
+  - "exact top-k search"
+  - "INT8 quantization"
+  - "Lean 4"
+  - "formal verification"

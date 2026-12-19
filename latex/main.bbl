@@ -1,10 +1,16 @@
-\begin{thebibliography}{1}
+\begin{thebibliography}{10}
 
 \bibitem{moura2021lean4}
 Leonardo de~Moura and Sebastian Ullrich.
 \newblock The {Lean~4} theorem prover and programming language.
 \newblock In {\em Automated Deduction -- CADE 28}, Lecture Notes in Computer
   Science, pages 625--635. Springer, 2021.
+
+\bibitem{dhulipala2024muvera}
+Laxman Dhulipala, Majid Hadian, Rajesh Jayaram, Jason Lee, and Vahab Mirrokni.
+\newblock {MUVERA}: Multi-vector retrieval via fixed dimensional encodings.
+\newblock NeurIPS 2024; arXiv:2405.19504,
+  \url{https://arxiv.org/abs/2405.19504}, 2024.
 
 \bibitem{khattab2020colbert}
 Omar Khattab and Matei Zaharia.
@@ -27,6 +33,29 @@ Macedo Maia, Siegfried Handschuh, Andr{\'e} Freitas, Brian Davis, Ross
 \newblock In {\em Companion Proceedings of The Web Conference 2018 (WWW '18)},
   pages 1941--1942, 2018.
 
+\bibitem{pony2026flashmaxsim}
+Roi Pony, Daniel Ezer, Adi~Raz Goldfarb, Idan Friedman, Oshri Naparstek, and
+  Udi Barzelay.
+\newblock {FLASH-MAXSIM}: {IO}-aware fused kernels for late-interaction
+  retrieval.
+\newblock arXiv:2605.29517v3, \url{https://arxiv.org/abs/2605.29517v3}, May
+  2026.
+
+\bibitem{pony2026colbandit}
+Roi Pony, Adi~Raz Goldfarb, Oshri Naparstek, Idan Friedman, Udi Barzelay, and
+  Eli Schwartz.
+\newblock {Col-Bandit}: Query-time top-$k$ estimation for late-interaction
+  retrieval.
+\newblock arXiv:2602.02827, \url{https://arxiv.org/abs/2602.02827}, February
+  2026.
+
+\bibitem{s2026eigenli}
+Archish S, Sabyasachi Basu, Ankit Garg, Ravishankar Krishnaswamy, and
+  Kirankumar Shiragur.
+\newblock {EigenLI}: Spectral approximations to late interaction.
+\newblock arXiv:2609.07561, \url{https://arxiv.org/abs/2609.07561}, September
+  2026.
+
 \bibitem{santhanam2022plaid}
 Keshav Santhanam, Omar Khattab, Christopher Potts, and Matei Zaharia.
 \newblock {PLAID}: An efficient engine for late interaction retrieval.
@@ -38,6 +67,27 @@ Keshav Santhanam, Omar Khattab, Jon Saad-Falcon, Christopher Potts, and Matei
 \newblock {ColBERTv2}: Effective and efficient retrieval via lightweight late
   interaction.
 \newblock arXiv:2112.01488, \url{https://arxiv.org/abs/2112.01488}, 2022.
+
+\bibitem{scheerer2025warp}
+Jan~Luca Scheerer, Matei Zaharia, Christopher Potts, Gustavo Alonso, and Omar
+  Khattab.
+\newblock {WARP}: An efficient engine for multi-vector retrieval.
+\newblock SIGIR 2025; arXiv:2501.17788, \url{https://arxiv.org/abs/2501.17788},
+  2025.
+
+\bibitem{sharma2026tilemaxsim}
+Ashutosh Sharma.
+\newblock {TileMaxSim}: Roofline regimes and compression limits for fused {GPU}
+  {MaxSim} scoring.
+\newblock arXiv:2606.26439v2, \url{https://arxiv.org/abs/2606.26439v2}, June
+  2026.
+
+\bibitem{sladojevic2026lirk}
+Marko Sladojevi{\'c} and Marko Arsenovi{\'c}.
+\newblock {MaxSim} is not one function: {LIRK-Bench}, a benchmark of {CPU}
+  late-interaction kernels for {ColBERT}-style reranking.
+\newblock arXiv:2612.13986, \url{https://arxiv.org/abs/2612.13986}, December
+  2026.
 
 \bibitem{thakur2021beir}
 Nandan Thakur, Nils Reimers, Andreas R{\"u}ckl{\'e}, Abhishek Srivastava, and
@@ -51,5 +101,13 @@ David Wadden, Shanchuan Lin, Kyle Lo, Lucy~Lu Wang, Madeleine van Zuylen, Arman
   Cohan, and Hannaneh Hajishirzi.
 \newblock Fact or fiction: Verifying scientific claims.
 \newblock arXiv:2004.14974, \url{https://arxiv.org/abs/2004.14974}, 2020.
+
+\bibitem{zeng2026siftmax}
+Ximu Zeng, Yutong Gou, Boyuan Wu, Alexandr Guzhva, Li~Liu, Themis Palpanas, Kai
+  Zheng, and Cheng Long.
+\newblock {SiftMax}: Progressive {MaxSim} reranking with quantization bounds
+  for multi-vector retrieval.
+\newblock arXiv:2612.00706, \url{https://arxiv.org/abs/2612.00706}, December
+  2026.
 
 \end{thebibliography}

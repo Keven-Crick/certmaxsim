@@ -37,6 +37,12 @@ Clean-room C++17 / Python drop-in library for certified-exact late-interaction (
 
 ---
 
+## Related Work
+
+Bound-based pruning of MaxSim is not new. SiftMax (Zeng et al., [`arXiv:2612.00706`](https://arxiv.org/abs/2612.00706), 1 Dec 2026) composes RaBitQ inner-product bounds into token-level maximum-similarity bounds and document-level MaxSim bounds to prune candidates that cannot enter the top-`K`, and Col-Bandit (Pony et al., [`arXiv:2602.02827`](https://arxiv.org/abs/2602.02827)) drops documents whose upper confidence bound falls below the `K`-th largest lower bound. Our per-token upper bound follows the same composition. It differs in that our bounds are deterministic (integer dot products plus an exact additive quantization radius rather than RaBitQ's probabilistic error bounds or confidence intervals), survivors are rescored in full precision over the entire corpus (exactness is stated strictly as tested over 1,296 evaluated queries plus a kill-switch, not as an unverified hardware guarantee), and the pruning and tie-break algebra is checked in Lean (covering the algebraic contract, not IEEE-754 runtime code). SiftMax instead reranks a dense-retrieval candidate set from quantized estimates without retaining the original vectors, reported along a recall/QPS Pareto frontier (e.g., `0.90` recall is one operating point, not a ceiling). LIRK-Bench (Sladojević & Arsenović, [`arXiv:2612.13986`](https://arxiv.org/abs/2612.13986), 8 Dec 2026) independently showed that `answerai-colbert-small`'s closely spaced candidate scores make quantized MaxSim lossy (up to 21% nDCG@10 loss for an int4 rule) and benchmarked CPU MaxSim kernels; our `INT8-Approx` result on that model is consistent with their finding. See also `FLASH-MAXSIM` ([`arXiv:2605.29517v3`](https://arxiv.org/abs/2605.29517v3), EMNLP 2026 Industry), `TileMaxSim` (Sharma, [`arXiv:2606.26439v2`](https://arxiv.org/abs/2606.26439v2)), `EigenLI` ([`arXiv:2609.07561`](https://arxiv.org/abs/2609.07561)), `WARP` ([`arXiv:2501.17788`](https://arxiv.org/abs/2501.17788), SIGIR 2025), and `MUVERA` ([`arXiv:2405.19504`](https://arxiv.org/abs/2405.19504), NeurIPS 2024). Priority is unassessed.
+
+---
+
 ## 3. One-Command Offline Build & Self-Test
 ```bash
 ./install_and_verify.sh
